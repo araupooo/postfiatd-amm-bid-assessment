@@ -1,0 +1,65 @@
+$ git clone <repo> && cd <repo>
+$ sha256sum -c evidence/SHA256SUMS
+report.md: OK
+README.md: OK
+harness/ammbid.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+$ bash run_all.sh
+report.md: OK
+README.md: OK
+harness/ammbid.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+case=preflight-valid result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=preflight-invalid-pair result=temBAD_AMM_TOKENS expected=temBAD_AMM_TOKENS status=PASS
+case=preflight-bad-bidmin result=temBAD_AMM_TOKENS expected=temBAD_AMM_TOKENS status=PASS
+case=preflight-auth-too-many result=temMALFORMED expected=temMALFORMED status=PASS
+case=preflight-auth-four-ok result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=preflight-auth-self result=temMALFORMED expected=temMALFORMED status=PASS
+case=preflight-auth-duplicate result=temMALFORMED expected=temMALFORMED status=PASS
+case=preflight-auth-duplicate-pre-fix result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=preclaim-ok result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=preclaim-no-amm result=terNO_AMM expected=terNO_AMM status=PASS
+case=preclaim-empty result=tecAMM_EMPTY expected=tecAMM_EMPTY status=PASS
+case=preclaim-auth-missing result=terNO_ACCOUNT expected=terNO_ACCOUNT status=PASS
+case=preclaim-not-lp result=tecAMM_INVALID_TOKENS expected=tecAMM_INVALID_TOKENS status=PASS
+case=preclaim-bidmin-wrong-issue result=temBAD_AMM_TOKENS expected=temBAD_AMM_TOKENS status=PASS
+case=preclaim-bidmin-over-held result=tecAMM_INVALID_TOKENS expected=tecAMM_INVALID_TOKENS status=PASS
+case=preclaim-bidmax-eq-balance result=tecAMM_INVALID_TOKENS expected=tecAMM_INVALID_TOKENS status=PASS
+case=preclaim-min-over-max result=tecAMM_INVALID_TOKENS expected=tecAMM_INVALID_TOKENS status=PASS
+case=min-slot-price result=2.0 expected=2.0 status=PASS
+case=discounted-fee result=50 expected=50 status=PASS
+case=discounted-fee-floors result=50 expected=50 status=PASS
+case=discounted-fee-zero result=0 expected=0 status=PASS
+case=slot-duration-secs result=86400 expected=86400 status=PASS
+case=interval-secs result=4320 expected=4320 status=PASS
+case=pay-no-bounds result=10 expected=10 status=PASS
+case=pay-bidmin-raises result=25 expected=25 status=PASS
+case=pay-bidmax-caps-out result=tecAMM_FAILED expected=tecAMM_FAILED status=PASS
+case=pay-both-in-range result=25 expected=25 status=PASS
+case=pay-both-over-max result=tecAMM_FAILED expected=tecAMM_FAILED status=PASS
+case=pay-over-held result=tecAMM_INVALID_TOKENS expected=tecAMM_INVALID_TOKENS status=PASS
+case=takeover-slot0-computed result=107.0 expected=107.0 status=PASS
+case=takeover-slot0-refund-95pct result=95.0 expected=95.0 status=PASS
+case=takeover-slot0-burn result=12.0 expected=12.0 status=PASS
+case=takeover-slot9-refund-half result=50.0 expected=50.0 status=PASS
+case=takeover-slot9-computed result=107.0 expected=107.0 status=PASS
+case=takeover-slot18-refund result=5.0 expected=5.0 status=PASS
+case=owner-valid-slot18 result=True expected=True status=PASS
+case=owner-tailing-slot19-invalid result=False expected=False status=PASS
+case=owner-expired-invalid result=False expected=False status=PASS
+case=owner-deleted-account-invalid result=False expected=False status=PASS
+manifest_entries=5
+case=shrunk-manifest missing=['report.md'] entries=4 result=ABORT before-regeneration
+case=shrunk-manifest result=True expected=True status=PASS
+case=manifest-tamper recorded=d0f8224ceecbbc4acad4189a4eca4deebc874ebdc5ca1fb516fe1ebf3f612f41 actual=666416be4859bfda3ddf50fe6bce09bf3ba1abe2e0966b0675ff60f25f7ef029 result=ABORT before-regeneration
+case=manifest-tamper result=True expected=True status=PASS
+cases=41 passed=41
+harness=PASS
+report.md: OK
+README.md: OK
+harness/ammbid.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+exit=0
